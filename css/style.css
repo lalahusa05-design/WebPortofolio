@@ -1,0 +1,335 @@
+/* =========================================================
+   Portofolio Laili Rodhiatul Husna - tema "Full Cherry Red Luxury"
+   ========================================================= */
+
+/* ---------- Font (disimpan lokal) ---------- */
+@font-face { font-family: "Jakarta"; font-weight: 400; font-display: swap; src: url("../assets/fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jakarta"; font-weight: 500; font-display: swap; src: url("../assets/fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jakarta"; font-weight: 600; font-display: swap; src: url("../assets/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jakarta"; font-weight: 700; font-display: swap; src: url("../assets/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jakarta"; font-weight: 800; font-display: swap; src: url("../assets/fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); }
+
+/* ---------- Warna: ubah di sini untuk mengganti tema ---------- */
+/* Catatan: nama class "btn-navy", "section-sky", dan "section-soft" di HTML
+   adalah nama lama. Warnanya sekarang mengikuti variabel di bawah ini. */
+:root {
+  --wine: #64152a;          /* Deep Wine */
+  --cherry: #a30d32;        /* Cherry Red, warna utama */
+  --burgundy: #24191d;      /* Burgundy Black */
+  --silver: #e5e1e1;        /* Metallic Silver */
+  --soft-bg: #f9eef0;       /* latar terang, sentuhan pink tipis */
+  --steel: #a9a6a6;         /* abu-abu netral untuk garis metalik */
+  --light: #f2eeee;         /* teks di latar gelap */
+  --card: #fdf7f8;          /* kartu terang */
+  --text: #3d3436;
+  --nav-height: 72px;
+
+  /* gradasi */
+  --grad-red: linear-gradient(120deg, var(--wine), var(--cherry));
+  --grad-metal: linear-gradient(120deg, var(--steel), var(--silver) 45%, var(--steel) 70%, #7d7a7a);
+  --stripe: linear-gradient(90deg, var(--wine) 0 25%, var(--cherry) 25% 92%, var(--steel) 92%);
+
+  /* menyesuaikan warna bawaan Bootstrap */
+  --bs-body-bg: var(--soft-bg);
+  --bs-body-bg-rgb: 249, 238, 240;
+  --bs-link-color-rgb: 163, 13, 50;
+  --bs-link-hover-color-rgb: 116, 21, 47;
+  --bs-form-invalid-color: #a30d32;
+  --bs-form-invalid-border-color: #a30d32;
+}
+
+html { scroll-padding-top: var(--nav-height); }
+
+body {
+  font-family: "Jakarta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--soft-bg);
+  line-height: 1.7;
+}
+
+::selection { background: var(--cherry); color: var(--light); }
+
+h1, h2, h3 { color: var(--burgundy); font-weight: 800; letter-spacing: -0.02em; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cherry); outline-offset: 3px; }
+/* di latar gelap, garis fokus memakai warna terang */
+.site-nav :focus-visible, .hero :focus-visible, .site-footer :focus-visible { outline-color: var(--silver); }
+
+.icon {
+  width: 1.5rem; height: 1.5rem;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.skip-link {
+  position: fixed; top: -100px; left: 1rem; z-index: 2000;
+  background: var(--light); color: var(--cherry); padding: .5rem 1rem; border-radius: 6px; font-weight: 700;
+}
+.skip-link:not(:focus) { opacity: 0; }
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  --bs-btn-border-radius: 8px;
+  --bs-btn-font-weight: 700;
+  --bs-btn-focus-shadow-rgb: 36, 25, 29;
+  transition: transform .2s, box-shadow .2s, background-color .2s, color .2s;
+}
+.btn-lg { --bs-btn-font-size: 1rem; --bs-btn-padding-y: .8rem; --bs-btn-padding-x: 1.6rem; --bs-btn-border-radius: 8px; }
+.btn-navy { /* tombol utama: Cherry Red */
+  --bs-btn-color: var(--light); --bs-btn-bg: var(--cherry); --bs-btn-border-color: var(--cherry);
+  --bs-btn-hover-color: var(--light); --bs-btn-hover-bg: var(--wine); --bs-btn-hover-border-color: var(--wine);
+  --bs-btn-active-color: var(--light); --bs-btn-active-bg: var(--wine); --bs-btn-active-border-color: var(--wine);
+}
+.btn-outline-navy { /* tombol garis tepi */
+  --bs-btn-color: var(--cherry); --bs-btn-border-color: var(--cherry);
+  --bs-btn-hover-color: var(--light); --bs-btn-hover-bg: var(--cherry); --bs-btn-hover-border-color: var(--cherry);
+  --bs-btn-active-color: var(--light); --bs-btn-active-bg: var(--wine); --bs-btn-active-border-color: var(--wine);
+  border-width: 2px;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(36, 25, 29, .25); }
+
+/* ---------- Navbar ---------- */
+.site-nav { background: var(--burgundy); min-height: var(--nav-height); }
+.site-nav::after { /* garis aksen merah di bawah navbar */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: var(--stripe);
+}
+.navbar-brand { font-weight: 800; font-size: 1.35rem; }
+.brand-dot {
+  display: inline-block; width: 18px; height: 6px; margin-left: 6px;
+  background: var(--cherry); transform: skewX(-30deg);
+  box-shadow: 7px 0 0 -1px var(--steel);
+}
+.site-nav .nav-link { color: var(--silver); font-weight: 600; font-size: .95rem; position: relative; }
+.site-nav .nav-link:hover { color: var(--light); }
+.site-nav .nav-link.active { color: var(--light); }
+.site-nav .nav-link.active::after { /* penanda menu aktif */
+  content: ""; position: absolute; left: 0; bottom: 2px; width: 22px; height: 4px;
+  background: var(--cherry); transform: skewX(-30deg);
+}
+@media (min-width: 992px) {
+  .site-nav .nav-link { padding-inline: .85rem !important; }
+  .site-nav .nav-link.active::after { left: .85rem; }
+}
+@media (max-width: 991.98px) {
+  .site-nav .navbar-collapse { max-height: calc(100vh - var(--nav-height)); overflow-y: auto; }
+  .site-nav .navbar-nav { padding-block: .5rem; }
+}
+
+/* ---------- Home ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(115deg, var(--burgundy) -15%, var(--wine) 30%, var(--cherry) 85%);
+  padding: calc(var(--nav-height) + 4rem) 0 5rem;
+  color: var(--light);
+}
+/* bidang dan garis diagonal */
+.hero::before, .hero::after {
+  content: ""; position: absolute; top: -10%; bottom: -10%;
+  transform: skewX(-24deg); pointer-events: none;
+}
+.hero::before { /* bidang diagonal halus */
+  right: 6%; width: 28%;
+  background: linear-gradient(180deg, rgba(163, 13, 50, .5), rgba(36, 25, 29, .22));
+  border-left: 1px solid var(--steel);
+}
+.hero::after {
+  right: 38%; width: 14px;
+  border-left: 2px solid var(--cherry);
+  border-right: 1px solid var(--cherry);
+}
+.hero .container { position: relative; z-index: 1; }
+.hero-greeting { font-size: 1.25rem; font-weight: 700; color: var(--silver); margin-bottom: .5rem; }
+.hero h1 { color: var(--light); font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.08; margin-bottom: 1.25rem; }
+.hero-desc { font-size: 1.15rem; color: var(--light); max-width: 32rem; margin-bottom: 2rem; }
+.hero .btn-navy {
+  --bs-btn-color: var(--cherry); --bs-btn-bg: var(--soft-bg); --bs-btn-border-color: var(--soft-bg);
+  --bs-btn-hover-color: var(--wine); --bs-btn-hover-bg: var(--silver); --bs-btn-hover-border-color: var(--silver);
+  --bs-btn-active-color: var(--wine); --bs-btn-active-bg: var(--silver); --bs-btn-active-border-color: var(--silver);
+}
+.hero .btn-outline-navy {
+  --bs-btn-color: var(--light); --bs-btn-bg: var(--wine); --bs-btn-border-color: var(--silver);
+  --bs-btn-hover-color: var(--wine); --bs-btn-hover-bg: var(--silver); --bs-btn-hover-border-color: var(--silver);
+  --bs-btn-active-color: var(--wine); --bs-btn-active-bg: var(--silver); --bs-btn-active-border-color: var(--silver);
+}
+
+.photo-frame { position: relative; width: min(100%, 340px); margin-inline: auto; }
+.photo-frame::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--burgundy); border-radius: 18px;
+  transform: translate(16px, 16px);
+}
+.photo-frame::after {
+  content: ""; position: absolute; left: -18px; bottom: 36px;
+  width: 96px; height: 12px; background: var(--grad-metal); transform: skewX(-30deg);
+}
+.photo-frame img {
+  position: relative; display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 18px; border: 5px solid transparent;
+  background: linear-gradient(var(--silver), var(--silver)) padding-box, var(--grad-metal) border-box;
+}
+
+/* ---------- Bagian umum ---------- */
+.section { position: relative; padding: 5rem 0; }
+.section-sky { /* latar gelap (bagian Skills) */
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--burgundy), var(--wine) 55%, #7d1230);
+}
+.section-sky::after { /* garis diagonal tipis */
+  content: ""; position: absolute; top: -10%; bottom: -10%; right: 9%; width: 56px;
+  border-left: 2px solid var(--steel);
+  border-right: 10px solid var(--cherry);
+  opacity: .5;
+  transform: skewX(-24deg); pointer-events: none;
+}
+.section-sky .container { position: relative; z-index: 1; }
+.section-soft { /* latar Warm Gray (bagian Projects) */
+  background: var(--soft-bg);
+}
+.section-title { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 1rem; }
+.section-title::after { /* dekorasi: garis merah + garis metalik */
+  content: ""; display: block; width: 96px; height: 8px; margin-top: .6rem;
+  background: linear-gradient(90deg, var(--cherry) 0 50%, var(--cherry) 50% 75%, transparent 75% 81%, var(--steel) 81%);
+  transform: skewX(-30deg);
+}
+.section-title { color: var(--cherry); }
+/* pita merah pemisah di bagian berlatar terang */
+#about::before, #experience::before, #projects::before, #contact::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+  background: var(--stripe);
+}
+.section-intro { margin-bottom: 2.5rem; max-width: 36rem; }
+.section-sky .section-title { color: var(--light); }
+.section-sky .section-intro { color: var(--silver); }
+.about-text { font-size: 1.05rem; }
+.about-text p:last-child { margin-bottom: 0; }
+
+/* ---------- Skills ---------- */
+.skill-card {
+  position: relative; overflow: hidden;
+  height: 100%; background: var(--soft-bg); border-radius: 14px;
+  padding: 1.5rem 1.25rem; border-bottom: 6px solid var(--cherry);
+  box-shadow: 0 12px 28px rgba(36, 25, 29, .35);
+}
+.skill-card::after { /* potongan diagonal di sudut */
+  content: ""; position: absolute; top: 0; right: 0; width: 44px; height: 44px;
+  background: var(--cherry); clip-path: polygon(35% 0, 100% 0, 100% 65%);
+}
+.skill-icon {
+  display: inline-grid; place-items: center; width: 3.25rem; height: 3.25rem;
+  background: var(--grad-red); color: var(--light); border-radius: 10px; margin-bottom: 1rem;
+}
+.skill-card h3 { font-size: 1.05rem; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- Work Experience ---------- */
+.timeline { position: relative; padding-left: 2rem; border-left: 3px solid var(--cherry); }
+.timeline::before {
+  content: ""; position: absolute; left: -11px; top: 1.9rem;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: var(--cherry); border: 4px solid var(--wine);
+}
+.experience-card {
+  background: var(--card); border-radius: 14px; padding: 1.75rem;
+  border-left: 8px solid var(--cherry);
+  box-shadow: 0 10px 30px rgba(36, 25, 29, .10);
+}
+.experience-card h3 { font-size: 1.4rem; margin-bottom: .15rem; }
+.experience-role { color: var(--cherry); font-weight: 700; }
+
+/* ---------- Projects ---------- */
+.project-card {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  background: linear-gradient(160deg, var(--cherry), var(--wine)); color: var(--light);
+  border-radius: 14px; box-shadow: 0 8px 24px rgba(36, 25, 29, .2);
+  transition: transform .25s, box-shadow .25s;
+}
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(36, 25, 29, .32); }
+.project-body { position: relative; flex: 1; padding: 1.5rem; }
+.project-body::before { /* garis diagonal sebagai hiasan pengganti foto */
+  content: ""; display: block; width: 48px; height: 6px; margin-bottom: 1rem;
+  background: var(--silver); transform: skewX(-30deg);
+}
+.project-body h3 { font-size: 1.15rem; line-height: 1.35; color: var(--light); }
+.project-desc { font-size: .95rem; margin: 0; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin-bottom: .9rem; }
+.tags li {
+  background: var(--burgundy); color: var(--light);
+  border-radius: 50px; padding: .1rem .7rem; font-size: .8rem; font-weight: 600;
+}
+
+/* ---------- Contact ---------- */
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.contact-list a {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem;
+  background: var(--card); border: 1px solid var(--steel); border-left: 8px solid var(--cherry); border-radius: 12px;
+  text-decoration: none; color: var(--text);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.contact-list a:hover { border-color: var(--cherry); box-shadow: 0 8px 20px rgba(36, 25, 29, .16); transform: translateX(4px); }
+.contact-list a > span:last-child { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.contact-list strong { color: var(--wine); }
+.contact-icon {
+  display: grid; place-items: center; flex: 0 0 3rem; height: 3rem;
+  background: var(--grad-red); color: var(--light); border-radius: 10px;
+}
+.contact-form {
+  background: var(--card); border-radius: 14px; padding: clamp(1.25rem, 4vw, 2rem);
+  border-top: 8px solid var(--cherry); box-shadow: 0 10px 30px rgba(36, 25, 29, .10);
+}
+.form-note { font-size: .92rem; }
+.form-label { font-weight: 700; color: var(--wine); }
+.form-control { background: var(--soft-bg); border-color: var(--steel); border-radius: 8px; padding: .65rem .8rem; }
+.form-control:focus { background-color: var(--card); border-color: var(--cherry); box-shadow: 0 0 0 1px var(--cherry); }
+.form-control.is-invalid:focus { border-color: var(--cherry); box-shadow: 0 0 0 1px var(--cherry); }
+.form-control.is-invalid { border-width: 2px; }
+.send-options {
+  margin-top: 1.25rem; padding: 1rem; background: var(--soft-bg);
+  border-left: 5px solid var(--cherry); border-radius: 8px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer { position: relative; background: var(--burgundy); color: var(--light); padding: 2.5rem 0 5.5rem; }
+.site-footer::before { /* detail merah di atas footer */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+  background: var(--stripe);
+}
+.footer-name { color: var(--light); font-weight: 800; font-size: 1.15rem; margin-bottom: .25rem; }
+.footer-name::after {
+  content: ""; display: block; width: 40px; height: 4px; margin-block: .35rem .5rem;
+  background: var(--cherry); transform: skewX(-30deg);
+}
+.footer-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; margin: 0; }
+.footer-nav a { color: var(--light); text-decoration: none; }
+.footer-nav a:hover { color: var(--silver); text-decoration: underline; text-decoration-color: var(--cherry); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1000;
+  display: grid; place-items: center; width: 48px; height: 48px;
+  background: var(--cherry); color: var(--light); border: 1px solid var(--steel); border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(36, 25, 29, .35);
+  opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s, transform .2s;
+}
+.back-to-top.show { opacity: 1; visibility: visible; }
+.back-to-top:hover { color: var(--light); background: var(--wine); transform: translateY(-3px); }
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 991.98px) {
+  /* garis diagonal digeser agar tidak memotong tulisan */
+  .hero::before { right: -22%; width: 30%; }
+  .hero::after { display: none; }
+}
+@media (max-width: 575.98px) {
+  .section { padding: 3.5rem 0; }
+  .hero { padding: calc(var(--nav-height) + 2rem) 0 4rem; }
+  .photo-frame { width: min(82%, 300px); }
+}
+
+/* ---------- Hormati pengaturan "kurangi gerakan" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
